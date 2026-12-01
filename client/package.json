@@ -1,7 +1,7 @@
 {
   "name": "agents-catalog",
   "productName": "Agents Catalog",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Install MCP servers, plugins and skills from the Agents Catalog catalog into Claude Code and Claude Desktop",
   "author": "Agents Catalog contributors",
   "license": "MIT",
@@ -15,7 +15,8 @@
     "test": "node --test test/*.test.js",
     "selftest": "electron . --self-test",
     "dist:mac": "electron-builder --mac --publish never",
-    "dist:win": "electron-builder --win --publish never"
+    "dist:win": "electron-builder --win --publish never",
+    "icons": "node ../scripts/make-icons.mjs"
   },
   "devDependencies": {
     "electron": "45.5.0",
@@ -25,17 +26,69 @@
     "appId": "io.github.agentscatalog.desktop",
     "productName": "Agents Catalog",
     "artifactName": "Agents-Catalog-${version}-${os}-${arch}.${ext}",
-    "files": ["src/**/*", "package.json"],
-    "extraResources": [{ "from": "bridge", "to": "bridge" }],
-    "directories": { "output": "dist" },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bridge",
+        "to": "bridge"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
     "mac": {
       "category": "public.app-category.developer-tools",
-      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }, { "target": "zip", "arch": ["arm64", "x64"] }],
-      "identity": null
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": null,
+      "icon": "build/icon.icns"
     },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }, { "target": "zip", "arch": ["x64"] }]
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
     },
-    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true }
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "icon": "build/icon.png",
+    "dmg": {
+      "icon": "build/icon.icns"
+    }
   }
 }

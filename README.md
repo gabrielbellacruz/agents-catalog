@@ -55,13 +55,15 @@ npm test                         # sync shared code, then run the app and client
 cd client && npm install && npm start
 ```
 
+App icons are generated from one SVG design by `scripts/make-icons.mjs`, which needs `rsvg-convert`, plus `iconutil` on macOS. The outputs in `client/build/` are committed, so builds don't need those tools.
+
 Code in `shared/` is used by both the app and the client. `scripts/sync-shared.mjs` copies it into `app/` and `client/`, so edit it in `shared/` and run `npm run sync`.
 
 ```
 app/        Databricks App (Node, no npm dependencies): server/, public/ web UI, catalog/ curated items
 client/     Electron client: src/lib installer and guards, src/renderer UI, bridge/ stdio MCP bridge, test/
 shared/     Code shared by app and client
-scripts/    deploy.mjs, configure-client.mjs, sync-shared.mjs
+scripts/    deploy.mjs, configure-client.mjs, sync-shared.mjs, make-icons.mjs
 docs/       Guides and an example catalog-settings.json
 ```
 

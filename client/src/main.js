@@ -124,8 +124,11 @@ function registerIpc() {
   handle("open:path", (p) => shell.showItemInFolder(p));
 }
 
+const ICON = path.join(HERE, "assets", "icon.png");
+
 function createWindow() {
   const win = new BrowserWindow({
+    icon: ICON, // window and taskbar icon on Windows and Linux; macOS uses the bundle icon
     width: 1280,
     height: 860,
     minWidth: 900,
@@ -189,6 +192,8 @@ async function selfTest() {
 
 app.setName("Agents Catalog");
 app.whenReady().then(() => {
+  // When running from source (npm start), show the app icon in the Dock too.
+  if (process.platform === "darwin" && !app.isPackaged) app.dock?.setIcon(ICON);
   registerIpc();
   if (process.argv.includes("--self-test")) return selfTest();
   createWindow();
