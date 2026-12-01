@@ -3,7 +3,7 @@
   "description": "Curated MCP servers, plugins and skills for Claude Code and Claude Desktop. Live Databricks system.ai MCP services and Unity Catalog skills are merged in at request time.",
   "version": 1,
   "workspaceHost": "",
-  "generatedAt": "2026-12-01T04:29:20.524Z",
+  "generatedAt": "2026-12-01T05:09:28.456Z",
   "warnings": [
     "Showing the catalog bundled with this app. Connect to the remote catalog for live Databricks MCP services and Unity Catalog skills."
   ],

@@ -167,7 +167,7 @@ function installPanel(item) {
         ${st.managed ? `<button class="btn danger" data-action="uninstall" ${state.busy ? "disabled" : ""}>Uninstall</button>` : ""}
         ${hasSkills ? `<button class="btn" data-action="export">Export skill .zip for Claude Desktop</button>` : ""}
       </div>
-      <p class="muted">Restart Claude Desktop to load new MCP servers. Claude Code loads them in new sessions.${hasSkills ? " Skills go into the Claude Code skills folder. For Claude Desktop chat, upload the exported .zip under Settings → Capabilities." : ""}</p>
+      <p class="muted">Restart Claude Desktop to load new MCP servers. Claude Code loads them in new sessions.${hasSkills ? " Skills go into the Claude Code skills folder, and into Claude Desktop as a plugin named after this item (this needs the Claude Code CLI, and a Cowork session started once). Start a new Claude Desktop session to see them." : ""}</p>
       <div id="report"></div>
     </div>`;
 }

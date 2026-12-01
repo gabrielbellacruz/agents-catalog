@@ -19,7 +19,7 @@ let HOME;
 const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const settings = { desktopVariant: "auto", databricksHost: "https://example.cloud.databricks.com", databricksProfile: "ws" };
-const runtime = { execPath: "/Applications/Agents Catalog.app/Contents/MacOS/Agents Catalog", bridgeSource: path.join(HERE, "..", "bridge", "agents-mcp-bridge.cjs") };
+const runtime = { execPath: process.execPath, bridgeSource: path.join(HERE, "..", "bridge", "agents-mcp-bridge.cjs") };
 
 const systemAiGithub = {
   id: "system-ai.github",
@@ -135,7 +135,7 @@ test("installs an open remote MCP into both targets without touching protected f
   const status = installer.statusFor(item("open.linear"), byId, settings);
   assert.deepEqual(status.targets, { "claude-code": "installed", "claude-desktop": "installed" });
 
-  const un = installer.uninstall("open.linear");
+  const un = await installer.uninstall("open.linear");
   assert.equal(un.removed.length, 2);
   assert.equal(readJson(env.code).mcpServers.linear, undefined);
   assert.equal(readJson(env.desktop).mcpServers.linear, undefined);
@@ -156,7 +156,7 @@ test("replacing an existing entry backs it up and uninstall restores it", async 
   const report = await installer.install(item("open.atlassian"), byId, { targets: ["claude-code"], settings, runtime, replaceExisting: true });
   assert.equal(report.installed.length, 1);
   assert.deepEqual(readJson(env.code).mcpServers.atlassian, { type: "http", url: "https://mcp.atlassian.com/v2/mcp" });
-  installer.uninstall("open.atlassian");
+  await installer.uninstall("open.atlassian");
   assert.deepEqual(readJson(env.code).mcpServers.atlassian, original);
 });
 
@@ -170,7 +170,7 @@ test("plugin installs its MCP servers and inline skills, and shared parts surviv
   assert.match(fs.readFileSync(skill, "utf8"), /^---\nname: web-research/);
   // system.ai web_search is not in the bundled catalog, so it is reported as unavailable.
   assert.ok(report.skipped.some((s) => s.what === "system-ai.web_search"));
-  installer.uninstall("plugin.web-research");
+  await installer.uninstall("plugin.web-research");
   assert.ok(!fs.existsSync(skill));
   assert.ok(readJson(env.code).mcpServers.context7, "context7 is still owned by its own install");
   assert.equal(readJson(env.desktop).mcpServers.context7, undefined, "desktop context7 was only owned by the plugin");
@@ -197,7 +197,7 @@ test("user-edited entries are left in place on uninstall", async () => {
   updateMcpServers(env.code, (s) => {
     s.sentry = { ...s.sentry, headers: { X: "1" } };
   });
-  const r = installer.uninstall("open.sentry");
+  const r = await installer.uninstall("open.sentry");
   assert.ok(r.kept.some((k) => k.includes("edited")));
   assert.ok(readJson(env.code).mcpServers.sentry);
 });
@@ -279,4 +279,78 @@ test("Figma: Claude Code uses native OAuth, Claude Desktop reuses that sign-in t
   assert.equal(desk.command, runtime.execPath);
   assert.deepEqual(desk.args.slice(1), ["--url", "https://mcp.figma.com/mcp", "--claude-code-oauth", "mcp.figma.com"]);
   assert.equal(desk.env.ELECTRON_RUN_AS_NODE, "1");
+});
+
+function fakeClaude() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agents-claude-"));
+  const log = path.join(dir, "calls.log");
+  const cli = path.join(dir, "claude");
+  // Records each call with the Cowork profile it targets; `plugin list` reports what was installed.
+  fs.writeFileSync(
+    cli,
+    `#!/bin/sh
+echo "$CLAUDE_CONFIG_DIR|$*" >> "${log}"
+case "$*" in
+  "plugin list --cowork --json") if [ -f "${dir}/installed" ]; then printf '[{"id":"%s","enabled":true}]\\n' "$(cat "${dir}/installed")"; else echo '[]'; fi ;;
+  "plugin install "*) echo "$3" > "${dir}/installed"; echo '{"outcome":"ok"}' ;;
+  "plugin uninstall "*) rm -f "${dir}/installed"; echo '{"outcome":"ok"}' ;;
+  "plugin validate "*) echo "Validation passed" ;;
+  *) echo '{"outcome":"ok"}' ;;
+esac
+`,
+    { mode: 0o755 },
+  );
+  return { cli, calls: () => fs.readFileSync(log, "utf8").trim().split("\n") };
+}
+
+test("plugins with skills are registered in Claude Desktop's Cowork profile", async () => {
+  const profile = path.join(HOME, "Library", "Application Support", "Claude-3p", "local-agent-mode-sessions", "acct", "org");
+  fs.mkdirSync(path.join(profile, "cowork_plugins"), { recursive: true });
+  fs.writeFileSync(path.join(profile, "cowork_plugins", "known_marketplaces.json"), JSON.stringify({ "unity-gateway-cowork": {} }));
+  const { cli, calls } = fakeClaude();
+  const plugin = item("plugin.atlassian-workflows");
+  const report = await installer.install(plugin, byId, { targets: ["claude-desktop"], settings, runtime, claudeCli: cli });
+  assert.ok(report.installed.some((x) => x.includes("plugin atlassian-workflows@agents-catalog with 2 skills → Claude Desktop")), JSON.stringify(report));
+  const mkt = path.join(HOME, ".agents-catalog", "cowork-marketplace");
+  const index = readJson(path.join(mkt, ".claude-plugin", "marketplace.json"));
+  assert.equal(index.name, "agents-catalog");
+  assert.deepEqual(index.plugins.map((p) => p.name), ["atlassian-workflows"]);
+  assert.ok(fs.existsSync(path.join(mkt, "plugins", "atlassian-workflows", "skills", "jira-triage", "SKILL.md")));
+  assert.ok(fs.existsSync(path.join(mkt, "plugins", "atlassian-workflows", "skills", "confluence-writer", "SKILL.md")));
+  assert.equal(readJson(path.join(mkt, "plugins", "atlassian-workflows", ".claude-plugin", "plugin.json")).displayName, "Atlassian Workflows");
+  // Claude Desktop only: nothing is written to the Claude Code skills folder.
+  assert.ok(!fs.existsSync(path.join(HOME, ".claude", "skills", "jira-triage")));
+  const c = calls();
+  assert.ok(c.every((l) => l.startsWith(`${profile}|`)), "every call targets the Cowork profile");
+  assert.deepEqual(
+    c.map((l) => l.split("|")[1]),
+    [
+      `plugin validate ${mkt}`,
+      `plugin marketplace add ${mkt} --cowork --json`,
+      "plugin marketplace update agents-catalog --cowork --json",
+      "plugin list --cowork --json",
+      "plugin install atlassian-workflows@agents-catalog --cowork --json",
+    ],
+  );
+  assert.equal(installer.statusFor(plugin, byId, settings).targets["claude-desktop"], "installed");
+
+  const un = await installer.uninstall("plugin.atlassian-workflows", { claudeCli: cli });
+  assert.ok(un.removed.includes("plugin atlassian-workflows@agents-catalog from Claude Desktop"), JSON.stringify(un));
+  assert.ok(!fs.existsSync(path.join(mkt, "plugins", "atlassian-workflows")));
+  const tail = calls().slice(-2).map((l) => l.split("|")[1]);
+  assert.deepEqual(tail, ["plugin uninstall atlassian-workflows@agents-catalog --cowork --json", "plugin marketplace remove agents-catalog --cowork --json"]);
+  assert.ok(fs.readdirSync(path.join(HOME, ".agents-catalog", "backups", "cowork")).length >= 1, "registry was backed up");
+});
+
+test("without a Cowork profile, Claude Desktop skills are skipped with a clear reason", async () => {
+  const { cli } = fakeClaude();
+  const report = await installer.install(item("plugin.web-research"), byId, { targets: ["claude-desktop"], settings, runtime, claudeCli: cli });
+  assert.ok(report.skipped.some((s) => s.what === "skills in Claude Desktop" && /start a Cowork session once/.test(s.reason)));
+});
+
+test("bridge entries refuse an app that runs from a disk image or a translocated copy", () => {
+  assert.throws(() => installer.assertStableExecutable("/nonexistent/Agents Catalog"), /not found/);
+  const fakeDmg = "/Volumes/Agents Catalog/Agents Catalog.app/Contents/MacOS/Agents Catalog";
+  assert.throws(() => installer.assertStableExecutable(fakeDmg), /not found|Applications folder/);
+  assert.doesNotThrow(() => installer.assertStableExecutable(process.execPath));
 });

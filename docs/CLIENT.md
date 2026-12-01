@@ -17,7 +17,8 @@ The client picks the CLI profile that matches the workspace URL. To choose anoth
 | --- | --- |
 | `~/.claude.json` | Adds and removes entries in `mcpServers` only (Claude Code, user scope) |
 | `claude_desktop_config.json` | Adds and removes entries in `mcpServers` only. It uses the `Claude-3p` folder when Claude Desktop runs on third-party inference, otherwise the `Claude` folder. On macOS these are in `~/Library/Application Support/`, on Windows in `%APPDATA%`. |
-| `~/.claude/skills/<name>/` | Writes skill folders |
+| `~/.claude/skills/<name>/` | Writes skill folders for Claude Code |
+| Claude Desktop Cowork profile | Registers one plugin per installed item that has skills, from a local marketplace named `agents-catalog` in `~/.agents-catalog/cowork-marketplace`. It uses Claude's own `claude plugin … --cowork` commands, and leaves other marketplaces and plugins alone. |
 | `~/.agents-catalog/` | Its own settings, install records, backups and the bridge script |
 
 It refuses to write these files:
@@ -35,6 +36,18 @@ Every config change follows these rules:
 - Uninstall removes only what the client added. Entries the user edited afterwards stay in place, and a server shared by two installed plugins stays until both are removed.
 
 Restart Claude Desktop after installing. Claude Code picks up new servers in new sessions.
+
+### Skills in Claude Desktop
+
+Claude Desktop does not read `~/.claude/skills`. It loads skills from plugins in its Cowork profile, under `local-agent-mode-sessions/<account>/<org>` in the Claude Desktop folder. When you install an item with skills into Claude Desktop, the client does the following:
+
+1. It writes the skills as a plugin into its local marketplace.
+2. It registers that marketplace in the most recently used Cowork profile.
+3. It installs the plugin with `claude plugin install <item>@agents-catalog --cowork`.
+
+This needs the Claude Code CLI (`claude`) on the machine, and Claude Desktop must have started a Cowork session once. The registry files are backed up to `~/.agents-catalog/backups/cowork/` before each change. Start a new session in Claude Desktop to see the skills. Uninstall removes the plugin, and removes the marketplace once it is empty.
+
+Bridge entries launch the client's own binary. Move the app to Applications before installing, rather than running it from the disk image.
 
 ## Authentication
 

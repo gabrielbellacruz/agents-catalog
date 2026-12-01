@@ -94,7 +94,7 @@ function registerIpc() {
     return { report, status: statusAll(catalogCache.catalog.items, settings) };
   });
   handle("item:uninstall", async (id) => {
-    const report = uninstall(id);
+    const report = await uninstall(id);
     return { report, status: statusAll(catalogCache.catalog.items, loadSettings()) };
   });
   handle("state:get", () => loadState());
@@ -176,7 +176,7 @@ async function selfTest() {
         fetchSkill: (item) => fetchUcSkill(item, settings),
       });
       step("install", { id, report, status: statusAll(catalogCache.catalog.items, settings)[id] });
-      if (process.env.AGENTS_SELFTEST_UNINSTALL) step("uninstall", { id, report: uninstall(id) });
+      if (process.env.AGENTS_SELFTEST_UNINSTALL) step("uninstall", { id, report: await uninstall(id) });
     }
     if (cards < 1) out.ok = false;
   } catch (e) {

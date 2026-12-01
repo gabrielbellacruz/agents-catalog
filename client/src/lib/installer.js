@@ -12,6 +12,7 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { buildClaudeCodeEntry, buildDesktopEntry, entryMatchesItem } from "../shared/entries.mjs";
 import { readMcpServers, updateMcpServers } from "./json-config.js";
+import { installCoworkPlugin, uninstallCoworkPlugin } from "./cowork.js";
 import {
   assertWritableDir,
   backupsDir,
@@ -102,7 +103,16 @@ export function ensureBridge(runtime) {
   return dest;
 }
 
+/** Config entries launch this app's own binary, so it must live somewhere stable. */
+export function assertStableExecutable(execPath) {
+  if (!execPath || !fs.existsSync(execPath)) throw new Error(`The app's executable was not found at ${execPath}.`);
+  if (/^\/Volumes\//.test(execPath) || execPath.includes("/AppTranslocation/")) {
+    throw new Error("Move Agents Catalog to your Applications folder and open it from there, then install again. Entries for Databricks and Figma run the app's own binary, and this copy will move.");
+  }
+}
+
 function bridgeContext(runtime) {
+  if (!runtime.nodePath) assertStableExecutable(runtime.execPath);
   const script = ensureBridge(runtime);
   if (runtime.nodePath) return { command: runtime.nodePath, args: [script], env: {} };
   return { command: runtime.execPath, args: [script], env: { ELECTRON_RUN_AS_NODE: "1" } };
@@ -161,8 +171,9 @@ export function statusFor(item, byId, settings) {
   const result = { managed: Boolean(state.items[item.id]), targets: {} };
   for (const target of TARGETS) {
     const parts = mcps.map((m) => mcpStatus(m, target, settings, state));
-    // Skills live in ~/.claude/skills, which Claude Code and Claude Desktop's Code sessions share.
-    parts.push(...skills.map((s) => skillStatus(s.name, state)));
+    if (target === "claude-code") parts.push(...skills.map((s) => skillStatus(s.name, state)));
+    // Claude Desktop loads skills from a Cowork plugin the client registers per item.
+    else if (skills.length) parts.push(Object.keys(state.resources).some((k) => k.startsWith(`cowork|`) && state.resources[k].owners.includes(item.id)) ? "installed" : "absent");
     result.targets[target] = combine(parts);
   }
   return result;
@@ -278,7 +289,19 @@ export async function install(item, byId, opts) {
     }
   }
 
-  for (const { name, files } of skillBundles) {
+  if (skillBundles.length && targets.includes("claude-desktop")) {
+    try {
+      const reg = await installCoworkPlugin(item, skillBundles, { variant: settings.desktopVariant || "auto", claudeCli: opts.claudeCli || settings.claudeCli });
+      const key = `cowork|${reg.profileDir}|${reg.plugin}`;
+      state.resources[key] = { type: "cowork", name: reg.plugin, plugin: reg.plugin, profileDir: reg.profileDir, owners: [owner] };
+      touched.push(key);
+      report.installed.push(`plugin ${reg.plugin} with ${skillBundles.length} skill${skillBundles.length > 1 ? "s" : ""} → Claude Desktop`);
+    } catch (e) {
+      report.skipped.push({ what: "skills in Claude Desktop", reason: e.message });
+    }
+  }
+
+  for (const { name, files } of targets.includes("claude-code") ? skillBundles : []) {
     const dir = assertWritableDir(path.join(claudeCodeSkillsDir(), name));
     const key = skillKey(dir);
     const res = state.resources[key];
@@ -330,7 +353,7 @@ export async function install(item, byId, opts) {
 }
 
 // ---------- uninstall ----------
-export function uninstall(itemId) {
+export async function uninstall(itemId, opts = {}) {
   const state = loadState();
   const rec = state.items[itemId];
   const report = { removed: [], kept: [], backups: [] };
@@ -347,6 +370,14 @@ export function uninstall(itemId) {
     if (res.type === "mcp") {
       if (!byFile.has(res.file)) byFile.set(res.file, []);
       byFile.get(res.file).push({ key, res });
+    } else if (res.type === "cowork") {
+      try {
+        await uninstallCoworkPlugin(res, { claudeCli: opts.claudeCli });
+        report.removed.push(`plugin ${res.plugin} from Claude Desktop`);
+      } catch (e) {
+        report.kept.push(`${res.plugin} in Claude Desktop (${e.message})`);
+      }
+      delete state.resources[key];
     } else if (res.type === "skill") {
       if (fs.existsSync(res.dir)) {
         const onDisk = hashFiles(readSkillDir(res.dir));

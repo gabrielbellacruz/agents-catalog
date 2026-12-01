@@ -46,7 +46,7 @@ Users open the catalog, choose **Get the desktop client**, and paste the two URL
 
 ## What the client never touches
 
-The client edits only the `mcpServers` section of `~/.claude.json` and `claude_desktop_config.json`, backing each up first. It also writes skill folders in `~/.claude/skills`. It refuses to write Claude Code settings, Unity Gateway CLI files, Claude Desktop's third-party inference configuration, or Databricks credentials. See [docs/CLIENT.md](docs/CLIENT.md) for the full list.
+The client edits only the `mcpServers` section of `~/.claude.json` and `claude_desktop_config.json`, backing each up first. It also writes skill folders in `~/.claude/skills` for Claude Code, and registers skills in Claude Desktop as Cowork plugins through Claude's own CLI. It refuses to write Claude Code settings, Unity Gateway CLI files, Claude Desktop's third-party inference configuration, or Databricks credentials. See [docs/CLIENT.md](docs/CLIENT.md) for the full list.
 
 ## Develop
 
