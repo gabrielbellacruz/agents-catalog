@@ -26,7 +26,7 @@ const items = curated.items;
 const fallback = {
   ...curated.meta,
   workspaceHost: "",
-  generatedAt: new Date().toISOString(),
+  generatedAt: null, // kept stable so rebuilding does not change the file
   warnings: ["Showing the catalog bundled with this app. Connect to the remote catalog for live Databricks MCP services and Unity Catalog skills."],
   counts: { total: items.length },
   items,
