@@ -1,0 +1,11 @@
+{
+  "name": "agents-catalog",
+  "private": true,
+  "description": "Agents Catalog: a Databricks App catalog of MCP servers, plugins and skills, plus an Electron client that installs them into Claude Code and Claude Desktop",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "configure-client": "node scripts/configure-client.mjs",
+    "test": "node scripts/sync-shared.mjs && node --test app/test/*.test.mjs && cd client && node --test test/*.test.js"
+  }
+}

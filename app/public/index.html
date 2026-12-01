@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agents Catalog</title>
+  <link rel="stylesheet" href="shared/catalog.css" />
+  <link rel="stylesheet" href="web.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#FF3621" d="M16 3 29 10.2 16 17.4 3 10.2z"/><path fill="#FF3621" opacity=".85" d="M3 15.4 16 22.6 29 15.4v3.6L16 26.2 3 19z"/><path fill="#FF3621" opacity=".6" d="M3 21.6 16 28.8 29 21.6v2.2L16 31 3 23.8z"/></svg></div>Agents Catalog</div>
+    <div class="search"><input id="q" type="search" placeholder="Search MCP servers, plugins and skills" aria-label="Search the catalog" /></div>
+    <div class="spacer"></div>
+    <button class="btn primary" id="get-client" type="button">Get the desktop client</button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section>
+      <div class="hero">
+        <h1 id="heading">Everything</h1>
+        <p id="subheading">Connect Claude Code and Claude Desktop to Databricks system.ai MCP services, Unity Catalog skills, and open MCP servers and plugins.</p>
+      </div>
+      <div id="notices"></div>
+      <div class="grid" id="grid" aria-live="polite"><div class="empty">Loading catalog…</div></div>
+    </section>
+  </main>
+  <dialog class="detail" id="detail"><button class="close" id="close" aria-label="Close">×</button><div class="detail-body" id="detail-body"></div></dialog>
+  <script type="module" src="app.js"></script>
+  <script>
+    // If the module graph fails to load (for example a wrong Content-Type), say so instead of spinning forever.
+    window.addEventListener("error", function (e) {
+      if (e.target && e.target.tagName === "SCRIPT") document.getElementById("grid").innerHTML = '<div class="empty">The catalog page failed to load a script. Reload the page, and contact the catalog owner if this persists.</div>';
+    }, true);
+    setTimeout(function () {
+      if (!window.__agentsStarted) document.getElementById("grid").innerHTML = '<div class="empty">The catalog page did not start. Reload the page, and contact the catalog owner if this persists.</div>';
+    }, 15000);
+  </script>
+</body>
+</html>

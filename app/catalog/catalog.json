@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "name": "Agents Catalog",
+  "description": "Curated MCP servers, plugins and skills for Claude Code and Claude Desktop. Live Databricks system.ai MCP services and Unity Catalog skills are merged in at request time.",
+  "items": [
+    {
+      "id": "open.atlassian",
+      "kind": "mcp",
+      "name": "atlassian",
+      "title": "Atlassian Rovo",
+      "publisher": "Atlassian",
+      "category": "Project management",
+      "source": "open",
+      "verified": true,
+      "description": "Search, create and update Jira issues and Confluence pages through Atlassian's hosted remote MCP server. Uses OAuth in the browser on first use.",
+      "tags": [
+        "jira",
+        "confluence",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.figma",
+      "kind": "mcp",
+      "name": "figma",
+      "title": "Figma",
+      "publisher": "Figma",
+      "category": "Design",
+      "source": "open",
+      "verified": true,
+      "description": "Read Figma designs into code, write designs back into Figma, and work with FigJam and Code Connect. Claude Code signs in with OAuth. Claude Desktop reuses that sign-in, so authenticate Figma in Claude Code (/mcp) first.",
+      "tags": [
+        "design",
+        "figma",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://help.figma.com/hc/en-us/articles/32132100833559",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.figma.com/mcp",
+        "auth": "oauth",
+        "desktopAuth": {
+          "type": "claude-code-oauth",
+          "match": "mcp.figma.com"
+        }
+      }
+    },
+    {
+      "id": "open.notion",
+      "kind": "mcp",
+      "name": "notion",
+      "title": "Notion",
+      "publisher": "Notion",
+      "category": "Knowledge",
+      "source": "open",
+      "verified": true,
+      "description": "Search, read and edit Notion pages and databases through Notion's hosted MCP server.",
+      "tags": [
+        "docs",
+        "wiki",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://developers.notion.com/docs/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.notion.com/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.linear",
+      "kind": "mcp",
+      "name": "linear",
+      "title": "Linear",
+      "publisher": "Linear",
+      "category": "Project management",
+      "source": "open",
+      "verified": true,
+      "description": "Find, create and update Linear issues, projects and comments.",
+      "tags": [
+        "issues",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://linear.app/docs/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.linear.app/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.sentry",
+      "kind": "mcp",
+      "name": "sentry",
+      "title": "Sentry",
+      "publisher": "Sentry",
+      "category": "Observability",
+      "source": "open",
+      "verified": true,
+      "description": "Investigate Sentry issues, errors and releases, and get root-cause analysis from Seer.",
+      "tags": [
+        "errors",
+        "monitoring",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.sentry.dev/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.github",
+      "kind": "mcp",
+      "name": "github",
+      "title": "GitHub",
+      "publisher": "GitHub",
+      "category": "Developer tools",
+      "source": "open",
+      "verified": true,
+      "description": "GitHub's hosted MCP server for repositories, issues, pull requests and Actions. Authenticates with a fine-grained personal access token.",
+      "tags": [
+        "git",
+        "pull requests",
+        "remote"
+      ],
+      "homepage": "https://github.com/github/github-mcp-server",
+      "mcp": {
+        "transport": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "auth": "header",
+        "headers": {
+          "Authorization": "Bearer ${input:GITHUB_PAT}"
+        },
+        "inputs": [
+          {
+            "key": "GITHUB_PAT",
+            "label": "GitHub personal access token",
+            "secret": true,
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.context7",
+      "kind": "mcp",
+      "name": "context7",
+      "title": "Context7",
+      "publisher": "Upstash",
+      "category": "Developer tools",
+      "source": "open",
+      "verified": true,
+      "description": "Up-to-date, version-specific library documentation and code examples pulled straight into the prompt.",
+      "tags": [
+        "docs",
+        "libraries",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://github.com/upstash/context7",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.huggingface",
+      "kind": "mcp",
+      "name": "huggingface",
+      "title": "Hugging Face",
+      "publisher": "Hugging Face",
+      "category": "AI & ML",
+      "source": "open",
+      "verified": true,
+      "description": "Search models, datasets, Spaces and papers on the Hugging Face Hub.",
+      "tags": [
+        "models",
+        "datasets",
+        "remote"
+      ],
+      "homepage": "https://huggingface.co/settings/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://huggingface.co/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.playwright",
+      "kind": "mcp",
+      "name": "playwright",
+      "title": "Playwright",
+      "publisher": "Microsoft",
+      "category": "Browser automation",
+      "source": "open",
+      "verified": true,
+      "description": "Drive a real browser with Playwright: navigate, click, fill forms and read accessibility snapshots. Runs locally through npx.",
+      "tags": [
+        "browser",
+        "testing",
+        "local"
+      ],
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@latest"
+        ]
+      }
+    },
+    {
+      "id": "open.chrome-devtools",
+      "kind": "mcp",
+      "name": "chrome-devtools",
+      "title": "Chrome DevTools",
+      "publisher": "Google",
+      "category": "Browser automation",
+      "source": "open",
+      "verified": true,
+      "description": "Inspect and debug a live Chrome: console, network, performance traces and screenshots. Runs locally through npx.",
+      "tags": [
+        "browser",
+        "debugging",
+        "local"
+      ],
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ]
+      }
+    },
+    {
+      "id": "open.filesystem",
+      "kind": "mcp",
+      "name": "filesystem",
+      "title": "Filesystem",
+      "publisher": "Model Context Protocol",
+      "category": "Local tools",
+      "source": "open",
+      "verified": true,
+      "description": "Read, write and search files inside one folder you choose. Most useful for Claude Desktop, which has no file access by default.",
+      "tags": [
+        "files",
+        "local"
+      ],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "${input:ROOT_DIR}"
+        ],
+        "inputs": [
+          {
+            "key": "ROOT_DIR",
+            "label": "Folder to expose",
+            "secret": false,
+            "required": true,
+            "placeholder": "/Users/me/Documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.memory",
+      "kind": "mcp",
+      "name": "memory",
+      "title": "Knowledge Graph Memory",
+      "publisher": "Model Context Protocol",
+      "category": "Local tools",
+      "source": "open",
+      "verified": true,
+      "description": "A persistent local knowledge graph so Claude can remember entities and relations between sessions.",
+      "tags": [
+        "memory",
+        "local"
+      ],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ]
+      }
+    },
+    {
+      "id": "open.aws-mcp",
+      "kind": "mcp",
+      "name": "aws-mcp",
+      "title": "AWS MCP Server",
+      "publisher": "Amazon Web Services",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "AWS's managed MCP server for AWS documentation, AWS skills and AWS API calls. Signs in with OAuth in the browser; your IAM principal needs the AWSMCPSignInOAuthAccessPolicy.",
+      "tags": [
+        "aws",
+        "cloud",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html",
+      "mcp": {
+        "transport": "http",
+        "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+        "desktopUrl": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.aws-mcp-iam",
+      "kind": "mcp",
+      "name": "aws-mcp-iam",
+      "title": "AWS MCP Server (IAM credentials)",
+      "publisher": "Amazon Web Services",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "The managed AWS MCP Server, signed with SigV4 from a local AWS CLI profile through AWS's official proxy. Needs uv, AWS CLI 2.32 or later, and `aws login`.",
+      "tags": [
+        "aws",
+        "cloud",
+        "iam",
+        "local proxy"
+      ],
+      "homepage": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html",
+      "mcp": {
+        "transport": "stdio",
+        "command": "uvx",
+        "args": [
+          "mcp-proxy-for-aws-cli@latest",
+          "https://aws-mcp.${input:AWS_ENDPOINT_REGION}.api.aws/mcp",
+          "--metadata",
+          "AWS_REGION=${input:AWS_REGION}"
+        ],
+        "env": {
+          "AWS_PROFILE": "${input:AWS_PROFILE}"
+        },
+        "inputs": [
+          {
+            "key": "AWS_PROFILE",
+            "label": "AWS CLI profile",
+            "secret": false,
+            "required": true,
+            "default": "default"
+          },
+          {
+            "key": "AWS_REGION",
+            "label": "Default AWS Region for API calls",
+            "secret": false,
+            "required": true,
+            "default": "us-east-1"
+          },
+          {
+            "key": "AWS_ENDPOINT_REGION",
+            "label": "AWS MCP endpoint Region",
+            "secret": false,
+            "required": true,
+            "default": "us-east-1",
+            "hint": "One of us-east-1, us-west-2, eu-west-1, eu-west-2, eu-central-1, ap-southeast-1, ap-southeast-2, ap-northeast-1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.dynatrace",
+      "kind": "mcp",
+      "name": "dynatrace",
+      "title": "Dynatrace",
+      "publisher": "Dynatrace",
+      "category": "Observability",
+      "source": "open",
+      "verified": true,
+      "description": "Dynatrace's remote MCP server for querying and operating your Dynatrace environment. Authenticates with a platform token that has the mcp-gateway:servers:read and mcp-gateway:servers:invoke scopes.",
+      "tags": [
+        "observability",
+        "apm",
+        "remote"
+      ],
+      "homepage": "https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server",
+      "mcp": {
+        "transport": "http",
+        "url": "https://${input:DT_ENVIRONMENT_ID}.apps.dynatrace.com/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp",
+        "auth": "header",
+        "headers": {
+          "Authorization": "Bearer ${input:DT_PLATFORM_TOKEN}"
+        },
+        "inputs": [
+          {
+            "key": "DT_ENVIRONMENT_ID",
+            "label": "Dynatrace environment ID",
+            "secret": false,
+            "required": true,
+            "placeholder": "abc12345",
+            "hint": "The subdomain of https://<id>.apps.dynatrace.com."
+          },
+          {
+            "key": "DT_PLATFORM_TOKEN",
+            "label": "Dynatrace platform token",
+            "secret": true,
+            "required": true,
+            "placeholder": "dt0s16…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.microsoft-learn",
+      "kind": "mcp",
+      "name": "microsoft-learn",
+      "title": "Microsoft Learn",
+      "publisher": "Microsoft",
+      "category": "Knowledge",
+      "source": "open",
+      "verified": true,
+      "description": "Search Microsoft Learn documentation, articles and code samples for Microsoft 365, Azure, Power Platform and .NET. Free, no sign-in.",
+      "tags": [
+        "microsoft",
+        "docs",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://learn.microsoft.com/api/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.azure-mcp",
+      "kind": "mcp",
+      "name": "azure-mcp",
+      "title": "Azure MCP Server",
+      "publisher": "Microsoft",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "Microsoft's Azure MCP Server for working with Azure resources. Runs locally through npx and uses your `az login` credentials.",
+      "tags": [
+        "azure",
+        "microsoft",
+        "cloud",
+        "local"
+      ],
+      "homepage": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@azure/mcp@latest",
+          "server",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "open.exa",
+      "kind": "mcp",
+      "name": "exa",
+      "title": "Exa Search",
+      "publisher": "Exa",
+      "category": "Research",
+      "source": "open",
+      "verified": true,
+      "description": "Exa web search and page fetching over MCP. Works without an API key at a free rate limit.",
+      "tags": [
+        "search",
+        "web",
+        "remote"
+      ],
+      "homepage": "https://docs.exa.ai/reference/exa-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.exa.ai/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.bigquery",
+      "kind": "mcp",
+      "name": "bigquery",
+      "title": "BigQuery (MCP Toolbox)",
+      "publisher": "Google Cloud",
+      "category": "Data",
+      "source": "open",
+      "verified": true,
+      "description": "Query and explore BigQuery with Google's MCP Toolbox for Databases. Uses your Application Default Credentials (`gcloud auth application-default login`).",
+      "tags": [
+        "google cloud",
+        "sql",
+        "local"
+      ],
+      "homepage": "https://googleapis.github.io/genai-toolbox/how-to/connect-ide/bigquery_mcp/",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@toolbox-sdk/server",
+          "--prebuilt",
+          "bigquery",
+          "--stdio"
+        ],
+        "env": {
+          "BIGQUERY_PROJECT": "${input:BIGQUERY_PROJECT}"
+        },
+        "inputs": [
+          {
+            "key": "BIGQUERY_PROJECT",
+            "label": "Google Cloud project ID",
+            "secret": false,
+            "required": true,
+            "placeholder": "my-project"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.drawio",
+      "kind": "mcp",
+      "name": "drawio",
+      "title": "draw.io",
+      "publisher": "draw.io (JGraph)",
+      "category": "Design",
+      "source": "open",
+      "verified": true,
+      "description": "Create and edit draw.io diagrams through the official hosted draw.io MCP server.",
+      "tags": [
+        "diagrams",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://github.com/jgraph/drawio-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.draw.io/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "databricks.managed.sql",
+      "kind": "mcp",
+      "name": "databricks-sql",
+      "title": "Databricks SQL (managed MCP)",
+      "publisher": "Databricks",
+      "category": "Data",
+      "source": "databricks-managed",
+      "verified": true,
+      "description": "Databricks-managed MCP server that runs SQL on your workspace with your own Unity Catalog permissions. Requires the managed MCP servers preview in the workspace.",
+      "tags": [
+        "sql",
+        "unity catalog",
+        "databricks"
+      ],
+      "homepage": "https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "{{DATABRICKS_HOST}}/api/2.0/mcp/sql",
+        "auth": "databricks"
+      }
+    },
+    {
+      "id": "databricks.managed.uc-functions-system-ai",
+      "kind": "mcp",
+      "name": "databricks-uc-functions",
+      "title": "Unity Catalog functions: system.ai",
+      "publisher": "Databricks",
+      "category": "Data",
+      "source": "databricks-managed",
+      "verified": true,
+      "description": "Exposes the Unity Catalog functions in system.ai, such as python_exec, as MCP tools through the Databricks-managed MCP server. Requires the managed MCP servers preview in the workspace.",
+      "tags": [
+        "unity catalog",
+        "functions",
+        "python",
+        "databricks"
+      ],
+      "homepage": "https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "{{DATABRICKS_HOST}}/api/2.0/mcp/functions/system/ai",
+        "auth": "databricks"
+      }
+    },
+    {
+      "id": "plugin.atlassian-workflows",
+      "kind": "plugin",
+      "name": "atlassian-workflows",
+      "title": "Atlassian Workflows",
+      "publisher": "Agents Catalog",
+      "category": "Project management",
+      "source": "curated",
+      "verified": true,
+      "description": "The Atlassian remote MCP server plus two skills: triaging Jira issues and writing well-structured Confluence pages.",
+      "tags": [
+        "jira",
+        "confluence",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "open.atlassian"
+          },
+          {
+            "kind": "skill",
+            "name": "jira-triage",
+            "path": "skills/jira-triage"
+          },
+          {
+            "kind": "skill",
+            "name": "confluence-writer",
+            "path": "skills/confluence-writer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.figma-design-to-code",
+      "kind": "plugin",
+      "name": "figma-design-to-code",
+      "title": "Figma Design to Code",
+      "publisher": "Agents Catalog",
+      "category": "Design",
+      "source": "curated",
+      "verified": true,
+      "description": "The Figma MCP server plus a skill that turns a Figma frame into production components that reuse your design tokens.",
+      "tags": [
+        "figma",
+        "frontend",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "open.figma"
+          },
+          {
+            "kind": "skill",
+            "name": "figma-design-to-code",
+            "path": "skills/figma-design-to-code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.databricks-data-analyst",
+      "kind": "plugin",
+      "name": "databricks-data-analyst",
+      "title": "Databricks Data Analyst",
+      "publisher": "Agents Catalog",
+      "category": "Data",
+      "source": "curated",
+      "verified": true,
+      "description": "Databricks system.ai DBSQL and Genie One MCP services plus a skill for safe, cost-aware SQL analysis on Unity Catalog.",
+      "tags": [
+        "databricks",
+        "sql",
+        "genie",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.dbsql"
+          },
+          {
+            "ref": "system-ai.genie_one_mcp"
+          },
+          {
+            "kind": "skill",
+            "name": "databricks-sql-analyst",
+            "path": "skills/databricks-sql-analyst"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.github-pr-review",
+      "kind": "plugin",
+      "name": "github-pr-review",
+      "title": "GitHub PR Review",
+      "publisher": "Agents Catalog",
+      "category": "Developer tools",
+      "source": "curated",
+      "verified": true,
+      "description": "The Databricks system.ai GitHub MCP service plus a skill for thorough, actionable pull request reviews.",
+      "tags": [
+        "github",
+        "code review",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.github"
+          },
+          {
+            "kind": "skill",
+            "name": "github-pr-review",
+            "path": "skills/github-pr-review"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.web-research",
+      "kind": "plugin",
+      "name": "web-research",
+      "title": "Web Research",
+      "publisher": "Agents Catalog",
+      "category": "Research",
+      "source": "curated",
+      "verified": true,
+      "description": "Databricks system.ai web search, Context7 library docs, and a skill for cited, source-checked research answers.",
+      "tags": [
+        "search",
+        "research",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.web_search"
+          },
+          {
+            "ref": "open.context7"
+          },
+          {
+            "kind": "skill",
+            "name": "web-research",
+            "path": "skills/web-research"
+          }
+        ]
+      }
+    }
+  ]
+}

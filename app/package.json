@@ -1,0 +1,12 @@
+{
+  "name": "agents-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Databricks App: MCP, plugin and skill catalog for Claude Code and Claude Desktop",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

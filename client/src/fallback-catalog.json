@@ -1,0 +1,739 @@
+{
+  "name": "Agents Catalog",
+  "description": "Curated MCP servers, plugins and skills for Claude Code and Claude Desktop. Live Databricks system.ai MCP services and Unity Catalog skills are merged in at request time.",
+  "version": 1,
+  "workspaceHost": "",
+  "generatedAt": "2026-12-01T04:29:20.524Z",
+  "warnings": [
+    "Showing the catalog bundled with this app. Connect to the remote catalog for live Databricks MCP services and Unity Catalog skills."
+  ],
+  "counts": {
+    "total": 25
+  },
+  "items": [
+    {
+      "id": "open.atlassian",
+      "kind": "mcp",
+      "name": "atlassian",
+      "title": "Atlassian Rovo",
+      "publisher": "Atlassian",
+      "category": "Project management",
+      "source": "open",
+      "verified": true,
+      "description": "Search, create and update Jira issues and Confluence pages through Atlassian's hosted remote MCP server. Uses OAuth in the browser on first use.",
+      "tags": [
+        "jira",
+        "confluence",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.figma",
+      "kind": "mcp",
+      "name": "figma",
+      "title": "Figma",
+      "publisher": "Figma",
+      "category": "Design",
+      "source": "open",
+      "verified": true,
+      "description": "Read Figma designs into code, write designs back into Figma, and work with FigJam and Code Connect. Claude Code signs in with OAuth. Claude Desktop reuses that sign-in, so authenticate Figma in Claude Code (/mcp) first.",
+      "tags": [
+        "design",
+        "figma",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://help.figma.com/hc/en-us/articles/32132100833559",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.figma.com/mcp",
+        "auth": "oauth",
+        "desktopAuth": {
+          "type": "claude-code-oauth",
+          "match": "mcp.figma.com"
+        }
+      }
+    },
+    {
+      "id": "open.notion",
+      "kind": "mcp",
+      "name": "notion",
+      "title": "Notion",
+      "publisher": "Notion",
+      "category": "Knowledge",
+      "source": "open",
+      "verified": true,
+      "description": "Search, read and edit Notion pages and databases through Notion's hosted MCP server.",
+      "tags": [
+        "docs",
+        "wiki",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://developers.notion.com/docs/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.notion.com/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.linear",
+      "kind": "mcp",
+      "name": "linear",
+      "title": "Linear",
+      "publisher": "Linear",
+      "category": "Project management",
+      "source": "open",
+      "verified": true,
+      "description": "Find, create and update Linear issues, projects and comments.",
+      "tags": [
+        "issues",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://linear.app/docs/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.linear.app/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.sentry",
+      "kind": "mcp",
+      "name": "sentry",
+      "title": "Sentry",
+      "publisher": "Sentry",
+      "category": "Observability",
+      "source": "open",
+      "verified": true,
+      "description": "Investigate Sentry issues, errors and releases, and get root-cause analysis from Seer.",
+      "tags": [
+        "errors",
+        "monitoring",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://docs.sentry.io/product/sentry-mcp/",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.sentry.dev/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.github",
+      "kind": "mcp",
+      "name": "github",
+      "title": "GitHub",
+      "publisher": "GitHub",
+      "category": "Developer tools",
+      "source": "open",
+      "verified": true,
+      "description": "GitHub's hosted MCP server for repositories, issues, pull requests and Actions. Authenticates with a fine-grained personal access token.",
+      "tags": [
+        "git",
+        "pull requests",
+        "remote"
+      ],
+      "homepage": "https://github.com/github/github-mcp-server",
+      "mcp": {
+        "transport": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "auth": "header",
+        "headers": {
+          "Authorization": "Bearer ${input:GITHUB_PAT}"
+        },
+        "inputs": [
+          {
+            "key": "GITHUB_PAT",
+            "label": "GitHub personal access token",
+            "secret": true,
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.context7",
+      "kind": "mcp",
+      "name": "context7",
+      "title": "Context7",
+      "publisher": "Upstash",
+      "category": "Developer tools",
+      "source": "open",
+      "verified": true,
+      "description": "Up-to-date, version-specific library documentation and code examples pulled straight into the prompt.",
+      "tags": [
+        "docs",
+        "libraries",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://github.com/upstash/context7",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.huggingface",
+      "kind": "mcp",
+      "name": "huggingface",
+      "title": "Hugging Face",
+      "publisher": "Hugging Face",
+      "category": "AI & ML",
+      "source": "open",
+      "verified": true,
+      "description": "Search models, datasets, Spaces and papers on the Hugging Face Hub.",
+      "tags": [
+        "models",
+        "datasets",
+        "remote"
+      ],
+      "homepage": "https://huggingface.co/settings/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://huggingface.co/mcp",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.playwright",
+      "kind": "mcp",
+      "name": "playwright",
+      "title": "Playwright",
+      "publisher": "Microsoft",
+      "category": "Browser automation",
+      "source": "open",
+      "verified": true,
+      "description": "Drive a real browser with Playwright: navigate, click, fill forms and read accessibility snapshots. Runs locally through npx.",
+      "tags": [
+        "browser",
+        "testing",
+        "local"
+      ],
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@latest"
+        ]
+      }
+    },
+    {
+      "id": "open.chrome-devtools",
+      "kind": "mcp",
+      "name": "chrome-devtools",
+      "title": "Chrome DevTools",
+      "publisher": "Google",
+      "category": "Browser automation",
+      "source": "open",
+      "verified": true,
+      "description": "Inspect and debug a live Chrome: console, network, performance traces and screenshots. Runs locally through npx.",
+      "tags": [
+        "browser",
+        "debugging",
+        "local"
+      ],
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ]
+      }
+    },
+    {
+      "id": "open.filesystem",
+      "kind": "mcp",
+      "name": "filesystem",
+      "title": "Filesystem",
+      "publisher": "Model Context Protocol",
+      "category": "Local tools",
+      "source": "open",
+      "verified": true,
+      "description": "Read, write and search files inside one folder you choose. Most useful for Claude Desktop, which has no file access by default.",
+      "tags": [
+        "files",
+        "local"
+      ],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "${input:ROOT_DIR}"
+        ],
+        "inputs": [
+          {
+            "key": "ROOT_DIR",
+            "label": "Folder to expose",
+            "secret": false,
+            "required": true,
+            "placeholder": "/Users/me/Documents"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.memory",
+      "kind": "mcp",
+      "name": "memory",
+      "title": "Knowledge Graph Memory",
+      "publisher": "Model Context Protocol",
+      "category": "Local tools",
+      "source": "open",
+      "verified": true,
+      "description": "A persistent local knowledge graph so Claude can remember entities and relations between sessions.",
+      "tags": [
+        "memory",
+        "local"
+      ],
+      "homepage": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ]
+      }
+    },
+    {
+      "id": "open.aws-mcp",
+      "kind": "mcp",
+      "name": "aws-mcp",
+      "title": "AWS MCP Server",
+      "publisher": "Amazon Web Services",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "AWS's managed MCP server for AWS documentation, AWS skills and AWS API calls. Signs in with OAuth in the browser; your IAM principal needs the AWSMCPSignInOAuthAccessPolicy.",
+      "tags": [
+        "aws",
+        "cloud",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html",
+      "mcp": {
+        "transport": "http",
+        "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+        "desktopUrl": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize",
+        "auth": "oauth"
+      }
+    },
+    {
+      "id": "open.aws-mcp-iam",
+      "kind": "mcp",
+      "name": "aws-mcp-iam",
+      "title": "AWS MCP Server (IAM credentials)",
+      "publisher": "Amazon Web Services",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "The managed AWS MCP Server, signed with SigV4 from a local AWS CLI profile through AWS's official proxy. Needs uv, AWS CLI 2.32 or later, and `aws login`.",
+      "tags": [
+        "aws",
+        "cloud",
+        "iam",
+        "local proxy"
+      ],
+      "homepage": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html",
+      "mcp": {
+        "transport": "stdio",
+        "command": "uvx",
+        "args": [
+          "mcp-proxy-for-aws-cli@latest",
+          "https://aws-mcp.${input:AWS_ENDPOINT_REGION}.api.aws/mcp",
+          "--metadata",
+          "AWS_REGION=${input:AWS_REGION}"
+        ],
+        "env": {
+          "AWS_PROFILE": "${input:AWS_PROFILE}"
+        },
+        "inputs": [
+          {
+            "key": "AWS_PROFILE",
+            "label": "AWS CLI profile",
+            "secret": false,
+            "required": true,
+            "default": "default"
+          },
+          {
+            "key": "AWS_REGION",
+            "label": "Default AWS Region for API calls",
+            "secret": false,
+            "required": true,
+            "default": "us-east-1"
+          },
+          {
+            "key": "AWS_ENDPOINT_REGION",
+            "label": "AWS MCP endpoint Region",
+            "secret": false,
+            "required": true,
+            "default": "us-east-1",
+            "hint": "One of us-east-1, us-west-2, eu-west-1, eu-west-2, eu-central-1, ap-southeast-1, ap-southeast-2, ap-northeast-1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.dynatrace",
+      "kind": "mcp",
+      "name": "dynatrace",
+      "title": "Dynatrace",
+      "publisher": "Dynatrace",
+      "category": "Observability",
+      "source": "open",
+      "verified": true,
+      "description": "Dynatrace's remote MCP server for querying and operating your Dynatrace environment. Authenticates with a platform token that has the mcp-gateway:servers:read and mcp-gateway:servers:invoke scopes.",
+      "tags": [
+        "observability",
+        "apm",
+        "remote"
+      ],
+      "homepage": "https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server",
+      "mcp": {
+        "transport": "http",
+        "url": "https://${input:DT_ENVIRONMENT_ID}.apps.dynatrace.com/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp",
+        "auth": "header",
+        "headers": {
+          "Authorization": "Bearer ${input:DT_PLATFORM_TOKEN}"
+        },
+        "inputs": [
+          {
+            "key": "DT_ENVIRONMENT_ID",
+            "label": "Dynatrace environment ID",
+            "secret": false,
+            "required": true,
+            "placeholder": "abc12345",
+            "hint": "The subdomain of https://<id>.apps.dynatrace.com."
+          },
+          {
+            "key": "DT_PLATFORM_TOKEN",
+            "label": "Dynatrace platform token",
+            "secret": true,
+            "required": true,
+            "placeholder": "dt0s16…"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.microsoft-learn",
+      "kind": "mcp",
+      "name": "microsoft-learn",
+      "title": "Microsoft Learn",
+      "publisher": "Microsoft",
+      "category": "Knowledge",
+      "source": "open",
+      "verified": true,
+      "description": "Search Microsoft Learn documentation, articles and code samples for Microsoft 365, Azure, Power Platform and .NET. Free, no sign-in.",
+      "tags": [
+        "microsoft",
+        "docs",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://learn.microsoft.com/api/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.azure-mcp",
+      "kind": "mcp",
+      "name": "azure-mcp",
+      "title": "Azure MCP Server",
+      "publisher": "Microsoft",
+      "category": "Cloud",
+      "source": "open",
+      "verified": true,
+      "description": "Microsoft's Azure MCP Server for working with Azure resources. Runs locally through npx and uses your `az login` credentials.",
+      "tags": [
+        "azure",
+        "microsoft",
+        "cloud",
+        "local"
+      ],
+      "homepage": "https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/get-started",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@azure/mcp@latest",
+          "server",
+          "start"
+        ]
+      }
+    },
+    {
+      "id": "open.exa",
+      "kind": "mcp",
+      "name": "exa",
+      "title": "Exa Search",
+      "publisher": "Exa",
+      "category": "Research",
+      "source": "open",
+      "verified": true,
+      "description": "Exa web search and page fetching over MCP. Works without an API key at a free rate limit.",
+      "tags": [
+        "search",
+        "web",
+        "remote"
+      ],
+      "homepage": "https://docs.exa.ai/reference/exa-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.exa.ai/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "open.bigquery",
+      "kind": "mcp",
+      "name": "bigquery",
+      "title": "BigQuery (MCP Toolbox)",
+      "publisher": "Google Cloud",
+      "category": "Data",
+      "source": "open",
+      "verified": true,
+      "description": "Query and explore BigQuery with Google's MCP Toolbox for Databases. Uses your Application Default Credentials (`gcloud auth application-default login`).",
+      "tags": [
+        "google cloud",
+        "sql",
+        "local"
+      ],
+      "homepage": "https://googleapis.github.io/genai-toolbox/how-to/connect-ide/bigquery_mcp/",
+      "mcp": {
+        "transport": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@toolbox-sdk/server",
+          "--prebuilt",
+          "bigquery",
+          "--stdio"
+        ],
+        "env": {
+          "BIGQUERY_PROJECT": "${input:BIGQUERY_PROJECT}"
+        },
+        "inputs": [
+          {
+            "key": "BIGQUERY_PROJECT",
+            "label": "Google Cloud project ID",
+            "secret": false,
+            "required": true,
+            "placeholder": "my-project"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open.drawio",
+      "kind": "mcp",
+      "name": "drawio",
+      "title": "draw.io",
+      "publisher": "draw.io (JGraph)",
+      "category": "Design",
+      "source": "open",
+      "verified": true,
+      "description": "Create and edit draw.io diagrams through the official hosted draw.io MCP server.",
+      "tags": [
+        "diagrams",
+        "remote",
+        "no-auth"
+      ],
+      "homepage": "https://github.com/jgraph/drawio-mcp",
+      "mcp": {
+        "transport": "http",
+        "url": "https://mcp.draw.io/mcp",
+        "auth": "none"
+      }
+    },
+    {
+      "id": "plugin.atlassian-workflows",
+      "kind": "plugin",
+      "name": "atlassian-workflows",
+      "title": "Atlassian Workflows",
+      "publisher": "Agents Catalog",
+      "category": "Project management",
+      "source": "curated",
+      "verified": true,
+      "description": "The Atlassian remote MCP server plus two skills: triaging Jira issues and writing well-structured Confluence pages.",
+      "tags": [
+        "jira",
+        "confluence",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "open.atlassian"
+          },
+          {
+            "kind": "skill",
+            "name": "jira-triage",
+            "files": {
+              "SKILL.md": "---\nname: jira-triage\ndescription: Triage Jira issues with the Atlassian MCP. Use when asked to triage a backlog, groom a sprint, find duplicates, set priority, or summarize what needs attention in a Jira project.\n---\n\n# Jira triage\n\nUse the Atlassian MCP tools (`searchJiraIssuesUsingJql`, `getJiraIssue`, `editJiraIssue`, `addCommentToJiraIssue`) to triage issues.\n\n## Workflow\n\n1. Confirm the project key and the scope: new issues, unassigned issues, or a specific sprint.\n2. Pull candidates with JQL. Start narrow, for example:\n   `project = KEY AND status = \"To Do\" AND created >= -14d ORDER BY created DESC`\n3. For each issue, read the description and comments before judging it.\n4. Classify each issue as one of: bug, feature, task, question, duplicate, or needs-info.\n5. Look for duplicates with a text search on the key terms before marking anything as a duplicate.\n6. Propose priority with a one-line reason tied to user impact and urgency.\n\n## Output\n\nPresent a table with key, summary, classification, proposed priority, and the reason.\nList the issues that need more information separately, with the exact question to ask.\n\n## Rules\n\n- Never transition, reassign, or edit an issue until the user approves the proposed changes.\n- When the user approves, apply the changes one issue at a time and report each result.\n- Quote issue keys exactly. Never invent keys or field values.\n"
+            }
+          },
+          {
+            "kind": "skill",
+            "name": "confluence-writer",
+            "files": {
+              "SKILL.md": "---\nname: confluence-writer\ndescription: Write and update well-structured Confluence pages with the Atlassian MCP. Use when asked to document a decision, write a design doc, a runbook, meeting notes, or publish anything to Confluence.\n---\n\n# Confluence writer\n\nUse the Atlassian MCP tools (`getConfluenceSpaces`, `searchConfluenceUsingCql`, `createConfluencePage`, `updateConfluencePage`) to publish pages.\n\n## Workflow\n\n1. Ask for the target space and parent page if the user did not give them. Search first so you do not create a duplicate page.\n2. Pick a template from the list below and draft the page in the chat first.\n3. Publish only after the user approves the draft.\n4. Return the page link.\n\n## Templates\n\n**Decision record**: Context, Decision, Options considered, Consequences, Owner, Date.\n\n**Design doc**: Summary, Goals and non-goals, Background, Proposal, Alternatives, Risks, Rollout, Open questions.\n\n**Runbook**: Purpose, Prerequisites, Steps (numbered, one action each), Verification, Rollback, Escalation contacts.\n\n**Meeting notes**: Attendees, Agenda, Decisions, Action items with owner and due date.\n\n## Style\n\n- Lead with the summary. Keep paragraphs short.\n- Use tables for comparisons and numbered lists for procedures.\n- When updating a page, preserve existing sections the user did not ask to change.\n"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.figma-design-to-code",
+      "kind": "plugin",
+      "name": "figma-design-to-code",
+      "title": "Figma Design to Code",
+      "publisher": "Agents Catalog",
+      "category": "Design",
+      "source": "curated",
+      "verified": true,
+      "description": "The Figma MCP server plus a skill that turns a Figma frame into production components that reuse your design tokens.",
+      "tags": [
+        "figma",
+        "frontend",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "open.figma"
+          },
+          {
+            "kind": "skill",
+            "name": "figma-design-to-code",
+            "files": {
+              "SKILL.md": "---\nname: figma-design-to-code\ndescription: Turn a Figma frame or component into production code that reuses the project's existing components and design tokens. Use when the user shares a figma.com link and asks to build, implement, or update UI from it.\n---\n\n# Figma design to code\n\nUse the Figma MCP tools (`get_design_context`, `get_screenshot`, `get_variable_defs`, `get_code_connect_map`).\n\n## Workflow\n\n1. Parse the URL. `figma.com/design/:fileKey/:name?node-id=1-2` means fileKey `:fileKey` and nodeId `1:2`.\n2. Call `get_screenshot` to see the target and `get_design_context` for structure.\n3. Call `get_variable_defs` and map Figma variables to the project's tokens. Never hardcode a color or spacing value that already exists as a token.\n4. Check `get_code_connect_map` and the codebase for existing components before writing a new one.\n5. Implement the smallest set of new components. Match the project's framework, styling approach, and file layout.\n6. Compare your result against the screenshot and fix visible differences.\n\n## Rules\n\n- Treat the generated design context as a reference, not as final code.\n- Keep accessibility: semantic elements, labels, focus states, and sufficient contrast.\n- Report anything in the design you could not match, and why.\n"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.databricks-data-analyst",
+      "kind": "plugin",
+      "name": "databricks-data-analyst",
+      "title": "Databricks Data Analyst",
+      "publisher": "Agents Catalog",
+      "category": "Data",
+      "source": "curated",
+      "verified": true,
+      "description": "Databricks system.ai DBSQL and Genie One MCP services plus a skill for safe, cost-aware SQL analysis on Unity Catalog.",
+      "tags": [
+        "databricks",
+        "sql",
+        "genie",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.dbsql"
+          },
+          {
+            "ref": "system-ai.genie_one_mcp"
+          },
+          {
+            "kind": "skill",
+            "name": "databricks-sql-analyst",
+            "files": {
+              "SKILL.md": "---\nname: databricks-sql-analyst\ndescription: Answer data questions on Databricks with the system.ai DBSQL and Genie One MCP services. Use when asked to explore Unity Catalog tables, write or run SQL, or analyze data on Databricks.\n---\n\n# Databricks SQL analyst\n\nUse the Databricks system.ai MCP services: Genie One for natural-language questions and table discovery, and DBSQL to run SQL.\n\n## Workflow\n\n1. If the user does not know which tables to use, ask Genie One first to find candidate tables.\n2. Inspect the schema before writing SQL. Never guess column names.\n3. Write the query. Always add a `LIMIT` while exploring.\n4. Run it with DBSQL, then check the result for obvious problems: nulls, duplicate keys, or unexpected row counts.\n5. Answer the question in plain language, then show the SQL you ran.\n\n## Rules\n\n- Use fully qualified names: `catalog.schema.table`. Backtick-quote names with special characters.\n- Prefer aggregates over raw row dumps. Large results are slow and expensive.\n- Never run DDL or DML (`CREATE`, `INSERT`, `UPDATE`, `DELETE`, `DROP`, `GRANT`) unless the user explicitly asks for that statement.\n- Say which numbers are exact and which are estimates.\n"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.github-pr-review",
+      "kind": "plugin",
+      "name": "github-pr-review",
+      "title": "GitHub PR Review",
+      "publisher": "Agents Catalog",
+      "category": "Developer tools",
+      "source": "curated",
+      "verified": true,
+      "description": "The Databricks system.ai GitHub MCP service plus a skill for thorough, actionable pull request reviews.",
+      "tags": [
+        "github",
+        "code review",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.github"
+          },
+          {
+            "kind": "skill",
+            "name": "github-pr-review",
+            "files": {
+              "SKILL.md": "---\nname: github-pr-review\ndescription: Review GitHub pull requests thoroughly with the GitHub MCP. Use when asked to review a PR, check a diff, or leave review comments on GitHub.\n---\n\n# GitHub PR review\n\n## Workflow\n\n1. Fetch the pull request, its description, linked issues, and the full diff.\n2. Understand the intent before judging the code. Restate it in one sentence.\n3. Review in this order:\n   - Correctness: logic errors, edge cases, error handling, concurrency.\n   - Security: injection, secrets in code, authorization checks, unsafe deserialization.\n   - Tests: are the changed paths covered, and do the tests assert behavior?\n   - Maintainability: naming, duplication, dead code, unclear abstractions.\n4. Rank findings by severity: blocking, should-fix, nit.\n\n## Output\n\nFor each finding, give the file and line, what is wrong, a concrete failure scenario, and a suggested fix.\nFinish with an overall verdict: approve, approve with nits, or request changes.\n\n## Rules\n\n- Draft the review in the chat first. Post comments to GitHub only after the user approves.\n- Do not flag style issues a formatter or linter would catch, unless the project has no such tooling.\n"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "plugin.web-research",
+      "kind": "plugin",
+      "name": "web-research",
+      "title": "Web Research",
+      "publisher": "Agents Catalog",
+      "category": "Research",
+      "source": "curated",
+      "verified": true,
+      "description": "Databricks system.ai web search, Context7 library docs, and a skill for cited, source-checked research answers.",
+      "tags": [
+        "search",
+        "research",
+        "plugin"
+      ],
+      "plugin": {
+        "components": [
+          {
+            "ref": "system-ai.web_search"
+          },
+          {
+            "ref": "open.context7"
+          },
+          {
+            "kind": "skill",
+            "name": "web-research",
+            "files": {
+              "SKILL.md": "---\nname: web-research\ndescription: Research a question on the web and answer with citations. Use when asked to look something up, compare options, find current information, or check library documentation.\n---\n\n# Web research\n\nUse the system.ai web search MCP for general questions and Context7 for library and framework documentation.\n\n## Workflow\n\n1. Break the question into two to four specific search queries.\n2. Prefer primary sources: official docs, specifications, release notes, and papers.\n3. For library questions, resolve the library in Context7 and read docs for the version the user is on.\n4. Cross-check any important claim against a second independent source.\n5. Note the publication date of time-sensitive facts.\n\n## Output\n\nLead with the answer. Cite each key claim with its source link.\nCall out conflicting sources and say which you trust more, and why.\nSay plainly when you could not verify something.\n"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

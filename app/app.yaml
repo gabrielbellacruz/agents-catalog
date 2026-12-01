@@ -1,0 +1,9 @@
+# Agents Catalog runtime config. Nothing here is workspace-specific:
+# scripts/deploy.mjs attaches two UC volumes to the app as resources, and the
+# platform injects their full names below.
+command: ["node", "server/index.mjs"]
+env:
+  - name: RELEASES_VOLUME
+    valueFrom: releases-volume
+  - name: CONFIG_VOLUME
+    valueFrom: config-volume

@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+.DS_Store
+*.log
+.databricks/
+# Local helper that predates this project; not part of the repo.
+figma-mcp-headers.sh
+# Generated locally; CI installs the exact versions pinned in package.json.
+client/package-lock.json

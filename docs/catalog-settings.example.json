@@ -1,0 +1,22 @@
+{
+  "_docs": "Agents Catalog settings. See docs/CATALOG.md in the project repository.",
+  "settings": {
+    "skillSchemas": ["main.agent_skills"],
+    "githubRepo": "your-org/agents-catalog"
+  },
+  "hide": ["open.notion"],
+  "items": [
+    {
+      "id": "org.wiki",
+      "kind": "mcp",
+      "name": "wiki",
+      "title": "Company Wiki",
+      "publisher": "IT",
+      "category": "Knowledge",
+      "source": "open",
+      "verified": true,
+      "description": "Search the company wiki.",
+      "mcp": { "transport": "http", "url": "https://wiki.example.com/mcp", "auth": "oauth" }
+    }
+  ]
+}

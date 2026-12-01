@@ -1,0 +1,41 @@
+{
+  "name": "agents-catalog",
+  "productName": "Agents Catalog",
+  "version": "0.2.0",
+  "description": "Install MCP servers, plugins and skills from the Agents Catalog catalog into Claude Code and Claude Desktop",
+  "author": "Agents Catalog contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "sync": "node ../scripts/sync-shared.mjs",
+    "configure": "node ../scripts/configure-client.mjs",
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "selftest": "electron . --self-test",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.agentscatalog.desktop",
+    "productName": "Agents Catalog",
+    "artifactName": "Agents-Catalog-${version}-${os}-${arch}.${ext}",
+    "files": ["src/**/*", "package.json"],
+    "extraResources": [{ "from": "bridge", "to": "bridge" }],
+    "directories": { "output": "dist" },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }, { "target": "zip", "arch": ["arm64", "x64"] }],
+      "identity": null
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64", "arm64"] }, { "target": "zip", "arch": ["x64"] }]
+    },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true }
+  }
+}

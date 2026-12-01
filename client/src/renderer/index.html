@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'" />
+  <title>Agents Catalog</title>
+  <link rel="stylesheet" href="../shared/catalog.css" />
+  <link rel="stylesheet" href="client.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#FF3621" d="M16 3 29 10.2 16 17.4 3 10.2z"/><path fill="#FF3621" opacity=".85" d="M3 15.4 16 22.6 29 15.4v3.6L16 26.2 3 19z"/><path fill="#FF3621" opacity=".6" d="M3 21.6 16 28.8 29 21.6v2.2L16 31 3 23.8z"/></svg></div>Agents Catalog</div>
+    <div class="search"><input id="q" type="search" placeholder="Search MCP servers, plugins and skills" aria-label="Search the catalog" /></div>
+    <div class="spacer"></div>
+    <span id="conn" class="conn"><span class="status-dot"></span>Connecting…</span>
+    <button class="btn" id="refresh" type="button" title="Reload the catalog">Refresh</button>
+    <button class="btn" id="open-settings" type="button">Settings</button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section>
+      <div class="hero">
+        <h1 id="heading">Everything</h1>
+        <p id="subheading">Install MCP servers, plugins and skills into Claude Code and Claude Desktop.</p>
+      </div>
+      <div id="notices"></div>
+      <div class="grid" id="grid" aria-live="polite"><div class="empty">Loading catalog…</div></div>
+    </section>
+  </main>
+  <dialog class="detail" id="detail"><button class="close" data-close aria-label="Close">×</button><div class="detail-body" id="detail-body"></div></dialog>
+  <dialog class="detail" id="settings"><button class="close" data-close aria-label="Close">×</button><div class="detail-body" id="settings-body"></div></dialog>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
